@@ -47,6 +47,17 @@ fbq('track', 'ViewContent', {content_name: 'Medicare Checklist'});
 src="https://www.facebook.com/tr?id=1784298685973612&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<style>
+.ref label{display:block;font-size:17px;font-weight:600;color:#0D305E;margin:0 0 14px}
+.ref input:not([type=checkbox]),.ref select{display:block;width:100%;min-height:50px;margin-top:5px;padding:0 12px;border:1.5px solid #7B8798;border-radius:8px;background:#FFFFFF;color:#1B2433;font:400 18px 'Source Sans 3',system-ui,sans-serif;box-sizing:border-box}
+.ref .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.ref .ok{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:16px;line-height:1.45;color:#4A5568}
+.ref .ok input{width:24px;height:24px;margin:0;flex:none;accent-color:#0D305E}
+.ref button{width:100%;min-height:52px;border:0;border-radius:8px;background:#E3B34A;color:#0D305E;font:700 18px 'Source Sans 3',system-ui,sans-serif;cursor:pointer}
+.ref button:disabled{opacity:.6}
+.ref .err{margin:12px 0 0;font-size:16px;color:#A32020}
+@media (max-width:420px){.ref .two{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -161,7 +172,7 @@ ol{list-style:none;margin:18px 0 0;padding:0}
 .meet .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 .meet div div{flex:1 1 420px}
 .meet h2{font-size:30px}
-dialog{border:0;border-radius:14px;padding:26px;max-width:520px;width:calc(100% - 32px);color:#1B2433}
+dialog{border:0;border-radius:14px;padding:32px 28px;max-width:560px;width:calc(100% - 32px);color:#1B2433}
 dialog::backdrop{background:rgba(8,30,59,.85)}
 dialog h2{font-size:27px;margin-bottom:10px}
 dialog .btn{width:100%;margin-top:12px}
@@ -185,12 +196,35 @@ footer a{color:#FFFFFF}
 </footer>
 
 <dialog id="states" aria-labelledby="stt">
-<div id="s1"><h2 id="stt">Quick check before you book</h2>
-<p>I'm licensed in these states: Arizona, California, Florida, Georgia, Illinois, Michigan, Nevada, New Mexico, North Carolina, Ohio, Oklahoma, Oregon, Pennsylvania, Texas, Virginia and Washington.</p>
+<button type="button" id="shut" aria-label="Close" style="position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:none;background:#F4F6FA;color:#0D305E;font-size:24px;font-weight:700;cursor:pointer">&times;</button>
+<div id="s1"><h2 id="stt" style="font-size:28px;padding-right:44px">Quick check before you book</h2>
+<p style="margin:0 0 18px;color:#4A5568">I'm licensed to help people who live in these states:</p>
+<ul style="list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px"><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Alabama</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Arizona</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">California</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Florida</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Georgia</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Illinois</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Michigan</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Nevada</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">New Mexico</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">North Carolina</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Ohio</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Oklahoma</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Oregon</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Pennsylvania</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Texas</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Virginia</li><li style="padding:8px 14px;border-radius:999px;background:#F4F6FA;border:1px solid #E2E7EF;font-size:16px;font-weight:600;color:#0D305E">Washington</li></ul>
+<p style="margin:0 0 20px;font-size:16px;color:#4A5568">Booking for a parent? Go by the state your parent lives in.</p>
 <a class="btn" id="go" href="https://agent.medicarecopilot.ai/meet/ali-hall" target="_blank" rel="noopener">I live in one of these states</a>
 <button class="btn line" id="nostate" type="button">My state isn't listed</button></div>
-<div id="s2" hidden><h2>Thank you for checking!</h2><p>I'm not licensed in your state yet, so I'm not able to help with your enrollment. The checklist is still yours to use. For help where you live, go to <a href="https://www.medicare.gov" target="_blank" rel="noopener">Medicare.gov</a> or call 1-800-MEDICARE.</p></div>
-<button class="btn line" id="shut" type="button">Close</button>
+<div id="s2" hidden>
+<div id="ref-ask">
+<h2 style="margin:0 0 10px;padding-right:44px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;line-height:1.2;color:#0D305E">Let me find you someone good</h2>
+<p style="margin:0 0 18px;font-size:18px;line-height:1.5;color:#4A5568">I'm not licensed in your state yet. Tell me where you live and I'll send you the name of an agent I trust there. If I don't know anyone in your state, I'll tell you that too.</p>
+<form class="ref" id="ref-form" name="referral-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="referral-request">
+<input type="hidden" name="page" value="checklist">
+<div hidden><label>Leave this blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
+<label>State where the person on Medicare lives<select name="state" required><option value="">Pick a state</option><option>Alaska</option><option>Arkansas</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>Hawaii</option><option>Idaho</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>New Hampshire</option><option>New Jersey</option><option>New York</option><option>North Dakota</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Utah</option><option>Vermont</option><option>Washington, DC</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select></label>
+<div class="two"><label>First name<input type="text" name="first_name" autocomplete="given-name" required></label><label>Last name<input type="text" name="last_name" autocomplete="family-name" required></label></div>
+<label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label class="ok"><input type="checkbox" name="consent" value="yes" required><span>Ali Hall of Blue Oak Benefits can call, text or email me about this referral. She won't give my information to the other agent.</span></label>
+<button type="submit">Send my request</button>
+<p class="err" id="ref-err" role="alert" hidden>That didn't go through. Please try again, or call or text me at <a href="tel:9049130111">904-913-0111</a>.</p>
+</form>
+</div>
+<div id="ref-done" hidden>
+<h2 tabindex="-1" id="ref-ty" style="margin:0 0 12px;padding-right:44px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:28px;color:#0D305E">Got it, thank you!</h2>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#4A5568">I'll look at who I know in your state and get back to you.</p>
+</div>
+</div>
 </dialog>
 
 <script>
@@ -307,7 +341,7 @@ $('note').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(
 $('steps').addEventListener('change',e=>e.target.closest('.step').classList.toggle('done',e.target.checked));
 const open=()=>{$('s1').hidden=false;$('s2').hidden=true;$('states').showModal()};
 $('book').onclick=$('book2').onclick=open; $('shut').onclick=()=>$('states').close();
-$('nostate').onclick=()=>{$('s1').hidden=true;$('s2').hidden=false};
+$('nostate').onclick=()=>{$('ref-ask').hidden=false;$('ref-done').hidden=true;$('s1').hidden=true;$('s2').hidden=false};
 $('print').onclick=()=>{window.print()};
 $('pdf').onclick=()=>{location.href='/checklist/'+(cur()==='b'?'medicare-checklist-part-b-only.pdf':'medicare-checklist-part-a-and-part-b.pdf')};
 /* links from each post: #part-a-and-b and #part-b open the right checklist */
@@ -316,6 +350,14 @@ const route=()=>{if(H[location.hash])choose(H[location.hash],true)};
 addEventListener('hashchange',route);
 route();
 }
+</script>
+<script>
+document.getElementById('ref-form').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,b=f.querySelector('button'),x=document.getElementById('ref-err');x.hidden=true;b.disabled=true;
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
+  .then(function(r){if(!r.ok)throw 0;f.reset();document.getElementById('ref-ask').hidden=true;document.getElementById('ref-done').hidden=false;document.getElementById('ref-ty').focus()})
+  .catch(function(){x.hidden=false}).then(function(){b.disabled=false});
+});
 </script>
 </body>
 </html>
