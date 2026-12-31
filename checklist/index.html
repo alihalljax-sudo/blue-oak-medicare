@@ -27,6 +27,10 @@ button,input{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.noprint{display:none!important}body{font-size:12pt}}
 </style>
+<script>
+/* dates in a saved link are read here, then removed from the address so they are never sent to the pixel */
+(function(){var q=location.hash.split('&'),o={};if(q.length<2)return;q.slice(1).forEach(function(x){var k=x.split('=');o[k[0]]=k[1]});window.SAVED=o;history.replaceState(null,'',location.pathname+location.search+q[0])})();
+</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -342,12 +346,27 @@ $('steps').addEventListener('change',e=>e.target.closest('.step').classList.togg
 const open=()=>{$('s1').hidden=false;$('s2').hidden=true;$('states').showModal()};
 $('book').onclick=$('book2').onclick=open; $('shut').onclick=()=>$('states').close();
 $('nostate').onclick=()=>{$('ref-ask').hidden=false;$('ref-done').hidden=true;$('s1').hidden=true;$('s2').hidden=false};
-$('print').onclick=()=>{window.print()};
-$('pdf').onclick=()=>{location.href='/checklist/'+(cur()==='b'?'medicare-checklist-part-b-only.pdf':'medicare-checklist-part-a-and-part-b.pdf')};
+const INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|musical_ly|TikTok|Snapchat|Pinterest|LinkedInApp|; wv\)/i.test(navigator.userAgent);
+const pdfUrl=()=>location.origin+'/checklist/'+(cur()==='b'?'medicare-checklist-part-b-only.pdf':'medicare-checklist-part-a-and-part-b.pdf');
+const myUrl=()=>{const h=Object.keys(H).find(k=>H[k]===cur())||'',q=[];for(const i of ['end','work'])if($(i).value)q.push(i+'='+$(i).value);if(job()==='sp')q.push('job=sp');return location.origin+'/checklist/'+(h||'#')+(q.length?'&'+q.join('&'):'')};
+function sendHelp(url,blank,sure){
+  const dated=/&(end|work)=/.test(url);
+  const m='mailto:?subject='+encodeURIComponent('My Medicare checklist')+'&body='+encodeURIComponent((blank?'Open this to print the blank Medicare checklist:':'Open this to print my Medicare checklist'+(dated?'. My dates are already filled in:':':'))+'\n\n'+url);
+  $('msg').innerHTML=`<span class="note" style="display:block"><b>${sure?"This app can't print.":"Didn't see a print window?"}</b> Email yourself the link, then open it on your computer or in Safari or Chrome${blank?'.':' and tap Print.'+(dated?' Your dates come with it.':'')}<span class="acts" style="margin-top:14px"><a class="btn" id="mail">Email it to myself</a><button class="btn line" id="copy" type="button">Copy my link</button></span></span>`;
+  $('mail').href=m;
+  $('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity=0;document.body.append(t);t.select();t.setSelectionRange(0,9999);try{ok=document.execCommand('copy')}catch(_){}t.remove()}
+    if(ok)$('copy').textContent='Copied!';else{const i=document.createElement('input');i.readOnly=true;i.value=url;i.setAttribute('aria-label','Your checklist link');i.style.cssText='width:100%;min-height:48px;font-size:16px;padding:0 10px;margin-top:12px;border:1.5px solid #7B8798;border-radius:8px';$('msg').firstElementChild.append(i);i.focus();i.select()}};
+  $('msg').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+let printed=false;
+addEventListener('beforeprint',()=>{printed=true;$('msg').textContent=''});
+$('print').onclick=()=>{if(INAPP)return sendHelp(myUrl(),false,true);printed=false;try{window.print()}catch(e){}setTimeout(()=>{if(!printed)sendHelp(myUrl(),false,false)},1500)};
+$('pdf').onclick=()=>{if(INAPP)return sendHelp(pdfUrl(),true,true);location.href=pdfUrl()};
 /* links from each post: #part-a-and-b and #part-b open the right checklist */
 const H={'#part-a-and-b':'ab','#part-b':'b','#already-ended':'ended','#small-company':'small'};
 const route=()=>{if(H[location.hash])choose(H[location.hash],true)};
 addEventListener('hashchange',route);
+if(window.SAVED){for(const i of ['end','work'])if(/^\d{4}-\d\d-\d\d$/.test(SAVED[i]||''))$(i).value=SAVED[i];if(SAVED.job==='sp')document.querySelector('[name=job][value=sp]').checked=true}
 route();
 }
 </script>
