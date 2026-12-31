@@ -97,7 +97,10 @@ fieldset{border:0;margin:0;padding:0}
 .pr h2{font-size:22px;line-height:1.25}
 .pr .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 10px}
 .pr p{font-size:16px;line-height:1.45;margin:0;color:#33404F}
-.pr .ex{display:inline-block;padding:8px 0;font-weight:600}
+.pr .ex{border:0;background:none;padding:10px 0;font:600 17px 'Source Sans 3',system-ui,sans-serif;color:#0D305E;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.exim{display:block;width:100%;padding:0;margin:0 0 14px;border:1px solid #C6D0DD;border-radius:8px;background:#FFFFFF;overflow-x:auto;cursor:zoom-in}
+.exim img{display:block;width:100%;height:auto}
+.exim.big{cursor:zoom-out}.exim.big img{width:900px;max-width:none}
 @media (max-width:420px){.pr .two{gap:10px}.pr .btn{padding-inline:10px;font-size:17px}}
 @media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -110,10 +113,11 @@ fieldset{border:0;margin:0;padding:0}
 <div class="wrap pick">
 <section class="panel pr" aria-labelledby="prh">
 <h2 id="prh">Want to print it and fill it in by hand?</h2>
-<div class="two"><a class="btn line" data-pdf="blank" href="/checklist/medicare-checklist-part-a-and-part-b.pdf" target="_blank" rel="noopener">Part A and Part B</a><a class="btn line" data-pdf="blank" href="/checklist/medicare-checklist-part-b-only.pdf" target="_blank" rel="noopener">Part B only</a></div>
+<div class="two"><a class="btn line" data-pdf="blank" href="/checklist/medicare-checklist-part-a-and-part-b.pdf">Part A and Part B</a><a class="btn line" data-pdf="blank" href="/checklist/medicare-checklist-part-b-only.pdf">Part B only</a></div>
 <p>These are for companies with 20 or more employees. Coverage already ended, or smaller company? Use the one below.</p>
-<a class="ex" data-pdf="example" href="/checklist/medicare-checklist-example.pdf" target="_blank" rel="noopener">See a filled-in example</a>
+<button class="ex" id="exb" type="button" aria-expanded="false" aria-controls="exs">See a filled-in example</button>
 <div id="msg0" role="status"></div>
+<div id="exs" hidden><p style="margin:8px 0 12px"><b style="color:#0D305E">These are example dates, not yours.</b> Tap a page to make it bigger.</p><button type="button" class="exim" aria-label="Make this example bigger or smaller"><img loading="lazy" src="/checklist/example-part-a-and-part-b.webp" width="1403" height="1815" alt="Example checklist for Linda, 67, who needs Part A and Part B. Work coverage ends September 30, 2027 and Part B starts October 1, 2027. HSA money stops before January 1, HR papers in June, apply in July, card in August, pick a plan before Part B starts."></button><button type="button" class="exim" aria-label="Make this example bigger or smaller"><img loading="lazy" src="/checklist/example-part-b-only.webp" width="1403" height="1815" alt="Example checklist for Robert, 68, who has Part A and needs Part B. His wife retires September 30, 2027 and Part B starts October 1, 2027. HR papers from her job in June, apply in July, card in August, pick a plan before Part B starts."></button><button class="btn line" id="exc" type="button" style="width:100%">Close the example</button></div>
 </section>
 <fieldset class="panel"><legend>Or put in your dates and I'll fill it in</legend>
 <p style="clear:both;margin:-8px 0 14px;font-weight:600">Which one sounds like you?</p>
@@ -363,17 +367,21 @@ $('nostate').onclick=()=>{$('ref-ask').hidden=false;$('ref-done').hidden=true;$(
 const INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|musical_ly|TikTok|Snapchat|Pinterest|LinkedInApp|; wv\)/i.test(navigator.userAgent);
 const pdfUrl=()=>location.origin+'/checklist/'+(cur()==='b'?'medicare-checklist-part-b-only.pdf':'medicare-checklist-part-a-and-part-b.pdf');
 const myUrl=()=>{const h=Object.keys(H).find(k=>H[k]===cur())||'',q=[];for(const i of ['end','work'])if($(i).value)q.push(i+'='+$(i).value);if(job()==='sp')q.push('job=sp');return location.origin+'/checklist/'+(h||'#')+(q.length?'&'+q.join('&'):'')};
-function sendHelp(url,blank,sure,at='msg',what='the blank Medicare checklist'){
+function sendHelp(url,blank,sure,at='msg'){
   $(at==='msg'?'msg0':'msg').textContent='';
   const dated=/&(end|work)=/.test(url);
-  const m='mailto:?subject='+encodeURIComponent('My Medicare checklist')+'&body='+encodeURIComponent((blank?'Open this to print '+what+':':'Open this to print my Medicare checklist'+(dated?'. My dates are already filled in:':':'))+'\n\n'+url);
-  $(at).innerHTML=`<span class="note" style="display:block"><b>${sure?"This app can't print.":"Didn't see a print window?"}</b> Email yourself the link, then open it on your computer or in Safari or Chrome${blank?'.':' and tap Print.'+(dated?' Your dates come with it.':'')}<span class="acts" style="margin-top:14px"><a class="btn" id="mail">Email it to myself</a><button class="btn line" id="copy" type="button">Copy my link</button></span></span>`;
+  const m='mailto:?subject='+encodeURIComponent('My Medicare checklist')+'&body='+encodeURIComponent((blank?'Open this to print the blank Medicare checklist:':'Open this to print my Medicare checklist'+(dated?'. My dates are already filled in:':':'))+'\n\n'+url);
+  $(at).innerHTML=`<span class="note" style="display:block"><b>${sure?"This app can't print.":blank?"Didn't open?":"Didn't see a print window?"}</b> Email yourself the link, then open it on your computer or in Safari or Chrome${blank?'.':' and tap Print.'+(dated?' Your dates come with it.':'')}<span class="acts" style="margin-top:14px"><a class="btn" id="mail">Email it to myself</a><button class="btn line" id="copy" type="button">Copy my link</button></span></span>`;
   $('mail').href=m;
   $('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity=0;document.body.append(t);t.select();t.setSelectionRange(0,9999);try{ok=document.execCommand('copy')}catch(_){}t.remove()}
     if(ok)$('copy').textContent='Copied!';else{const i=document.createElement('input');i.readOnly=true;i.value=url;i.setAttribute('aria-label','Your checklist link');i.style.cssText='width:100%;min-height:48px;font-size:16px;padding:0 10px;margin-top:12px;border:1.5px solid #7B8798;border-radius:8px';$(at).firstElementChild.append(i);i.focus();i.select()}};
   $(at).scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-document.querySelectorAll('[data-pdf]').forEach(a=>a.addEventListener('click',e=>{if(INAPP){e.preventDefault();sendHelp(a.href,true,true,'msg0',a.dataset.pdf==='example'?'the example Medicare checklist':'the blank Medicare checklist')}}));
+document.querySelectorAll('[data-pdf]').forEach(a=>a.addEventListener('click',e=>{if(INAPP){e.preventDefault();return sendHelp(a.href,true,true,'msg0')}let gone=false;addEventListener('pagehide',()=>gone=true,{once:true});setTimeout(()=>{if(!gone&&!document.hidden)sendHelp(a.href,true,false,'msg0')},2500)}));
+const exShow=o=>{$('exs').hidden=!o;$('exb').setAttribute('aria-expanded',o);$('exb').textContent=o?'Hide the example':'See a filled-in example'};
+$('exb').onclick=()=>{const o=$('exs').hidden;exShow(o);if(o)$('exb').scrollIntoView({block:'start',behavior:'smooth'})};
+$('exc').onclick=()=>{exShow(false);$('exb').focus();$('exb').scrollIntoView({block:'center'})};
+document.querySelectorAll('.exim').forEach(b=>b.onclick=()=>b.classList.toggle('big'));
 let printed=false;
 addEventListener('beforeprint',()=>{printed=true;$('msg').textContent=''});
 $('print').onclick=()=>{if(INAPP)return sendHelp(myUrl(),false,true);printed=false;try{window.print()}catch(e){}setTimeout(()=>{if(!printed)sendHelp(myUrl(),false,false)},1500)};
