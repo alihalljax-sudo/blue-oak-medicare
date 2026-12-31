@@ -253,7 +253,7 @@ const endstep=()=>['end','Last month of coverage','Confirm Medicare first, then 
 const income=[null,'After you retire','Income dropping when you retire?',`You may be able to pay less for Part B and Part D. Ask me about ${S44}.`,'Ali'];
 const D={
 ab:{t:'Your checklist: Part A and Part B',l:'For people still on a work plan from a company with 20 or more employees.',src:['start','gap','ssa'],steps:p=>[
-[-9,'9 months before Part B','Stop HSA contributions, if you have an HSA',p&&p.late(-9)?"Stop yours and your employer's now. Part A can reach back up to 6 months from when you apply, so ask a tax advisor about money added in that time.":"Stop yours and your employer's. Part A can reach back up to 6 months from when you apply, and HSA money added in that time can mean a tax penalty.",who()],
+[-9,'6 months before you apply','Stop HSA contributions, if you have an HSA',p&&p.late(-9)?"Stop yours and your employer's now. Part A can reach back up to 6 months from when you apply, so ask a tax advisor about money added in that time.":"Stop yours and your employer's. Part A can reach back up to 6 months from when you apply, and HSA money added in that time can mean a tax penalty.",who()],
 paper(),
 [-3,'3 months before Part B, not sooner','Apply for Part A and Part B together',`Go to ${AB}. Ask for Part B to begin ${p?'<b>'+my(p.b)+'</b>':'the month after your work coverage ends'}. If you don't see a place for it, call Social Security at ${TEL}. Prefer paper? Use ${F18}.`,'You'],
 [-3,'Same week you apply','Get the signed CMS-L564 to Social Security',`Find your office at ${LOC}. Call ${TEL} to make sure it was received. Keep a copy.`,'You'],
