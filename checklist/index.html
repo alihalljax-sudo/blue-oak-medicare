@@ -93,16 +93,30 @@ fieldset{border:0;margin:0;padding:0}
 .opt span span{display:block;font-size:16px;line-height:1.4;margin-top:4px;color:#33404F}
 
 .opt:last-child{grid-column:1/-1}
+.pr{padding:18px clamp(18px,4vw,32px);margin-bottom:16px}
+.pr h2{font-size:22px;line-height:1.25}
+.pr .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 10px}
+.pr p{font-size:16px;line-height:1.45;margin:0;color:#33404F}
+.pr .ex{display:inline-block;padding:8px 0;font-weight:600}
+@media (max-width:420px){.pr .two{gap:10px}.pr .btn{padding-inline:10px;font-size:17px}}
 @media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
 <div class="noprint">
 <section class="hero"><div class="wrap">
 <h1>Leaving work coverage for Medicare?</h1>
-<p>Pick what fits you and get your own checklist. It's free, and you don't need to give me your email.</p>
+<p>Print a blank checklist, or put in your dates and I'll fill it in for you. It's free, and you don't need to give me your email.</p>
 </div></section>
 <div class="wrap pick">
-<fieldset class="panel"><legend>Which one sounds like you?</legend>
+<section class="panel pr" aria-labelledby="prh">
+<h2 id="prh">Want to print it and fill it in by hand?</h2>
+<div class="two"><a class="btn line" data-pdf="blank" href="/checklist/medicare-checklist-part-a-and-part-b.pdf" target="_blank" rel="noopener">Part A and Part B</a><a class="btn line" data-pdf="blank" href="/checklist/medicare-checklist-part-b-only.pdf" target="_blank" rel="noopener">Part B only</a></div>
+<p>These are for companies with 20 or more employees. Coverage already ended, or smaller company? Use the one below.</p>
+<a class="ex" data-pdf="example" href="/checklist/medicare-checklist-example.pdf" target="_blank" rel="noopener">See a filled-in example</a>
+<div id="msg0" role="status"></div>
+</section>
+<fieldset class="panel"><legend>Or put in your dates and I'll fill it in</legend>
+<p style="clear:both;margin:-8px 0 14px;font-weight:600">Which one sounds like you?</p>
 <div class="opts">
 <label class="opt"><input type="radio" name="sc" id="sc-ab" value="ab"><span><b>I need Part A and Part B</b><span>I'm still on a work plan and never signed up for Medicare.</span></span></label>
 <label class="opt"><input type="radio" name="sc" id="sc-b" value="b"><span><b>I have Part A and need Part B</b><span>I'm still on a work plan and my Medicare card shows only Part A.</span></span></label>
@@ -349,15 +363,17 @@ $('nostate').onclick=()=>{$('ref-ask').hidden=false;$('ref-done').hidden=true;$(
 const INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|musical_ly|TikTok|Snapchat|Pinterest|LinkedInApp|; wv\)/i.test(navigator.userAgent);
 const pdfUrl=()=>location.origin+'/checklist/'+(cur()==='b'?'medicare-checklist-part-b-only.pdf':'medicare-checklist-part-a-and-part-b.pdf');
 const myUrl=()=>{const h=Object.keys(H).find(k=>H[k]===cur())||'',q=[];for(const i of ['end','work'])if($(i).value)q.push(i+'='+$(i).value);if(job()==='sp')q.push('job=sp');return location.origin+'/checklist/'+(h||'#')+(q.length?'&'+q.join('&'):'')};
-function sendHelp(url,blank,sure){
+function sendHelp(url,blank,sure,at='msg',what='the blank Medicare checklist'){
+  $(at==='msg'?'msg0':'msg').textContent='';
   const dated=/&(end|work)=/.test(url);
-  const m='mailto:?subject='+encodeURIComponent('My Medicare checklist')+'&body='+encodeURIComponent((blank?'Open this to print the blank Medicare checklist:':'Open this to print my Medicare checklist'+(dated?'. My dates are already filled in:':':'))+'\n\n'+url);
-  $('msg').innerHTML=`<span class="note" style="display:block"><b>${sure?"This app can't print.":"Didn't see a print window?"}</b> Email yourself the link, then open it on your computer or in Safari or Chrome${blank?'.':' and tap Print.'+(dated?' Your dates come with it.':'')}<span class="acts" style="margin-top:14px"><a class="btn" id="mail">Email it to myself</a><button class="btn line" id="copy" type="button">Copy my link</button></span></span>`;
+  const m='mailto:?subject='+encodeURIComponent('My Medicare checklist')+'&body='+encodeURIComponent((blank?'Open this to print '+what+':':'Open this to print my Medicare checklist'+(dated?'. My dates are already filled in:':':'))+'\n\n'+url);
+  $(at).innerHTML=`<span class="note" style="display:block"><b>${sure?"This app can't print.":"Didn't see a print window?"}</b> Email yourself the link, then open it on your computer or in Safari or Chrome${blank?'.':' and tap Print.'+(dated?' Your dates come with it.':'')}<span class="acts" style="margin-top:14px"><a class="btn" id="mail">Email it to myself</a><button class="btn line" id="copy" type="button">Copy my link</button></span></span>`;
   $('mail').href=m;
   $('copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity=0;document.body.append(t);t.select();t.setSelectionRange(0,9999);try{ok=document.execCommand('copy')}catch(_){}t.remove()}
-    if(ok)$('copy').textContent='Copied!';else{const i=document.createElement('input');i.readOnly=true;i.value=url;i.setAttribute('aria-label','Your checklist link');i.style.cssText='width:100%;min-height:48px;font-size:16px;padding:0 10px;margin-top:12px;border:1.5px solid #7B8798;border-radius:8px';$('msg').firstElementChild.append(i);i.focus();i.select()}};
-  $('msg').scrollIntoView({block:'nearest',behavior:'smooth'});
+    if(ok)$('copy').textContent='Copied!';else{const i=document.createElement('input');i.readOnly=true;i.value=url;i.setAttribute('aria-label','Your checklist link');i.style.cssText='width:100%;min-height:48px;font-size:16px;padding:0 10px;margin-top:12px;border:1.5px solid #7B8798;border-radius:8px';$(at).firstElementChild.append(i);i.focus();i.select()}};
+  $(at).scrollIntoView({block:'nearest',behavior:'smooth'});
 }
+document.querySelectorAll('[data-pdf]').forEach(a=>a.addEventListener('click',e=>{if(INAPP){e.preventDefault();sendHelp(a.href,true,true,'msg0',a.dataset.pdf==='example'?'the example Medicare checklist':'the blank Medicare checklist')}}));
 let printed=false;
 addEventListener('beforeprint',()=>{printed=true;$('msg').textContent=''});
 $('print').onclick=()=>{if(INAPP)return sendHelp(myUrl(),false,true);printed=false;try{window.print()}catch(e){}setTimeout(()=>{if(!printed)sendHelp(myUrl(),false,false)},1500)};
